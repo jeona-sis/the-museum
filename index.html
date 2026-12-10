@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080908" />
+  <meta name="description" content="Enter the Museum of Impossible Objects — an immersive collection of things that should not exist." />
+  <title>The Museum of Impossible Objects</title>
+</head>
+<body>
+  <div id="app">
+    <canvas id="world" aria-label="Interactive 3D museum environment"></canvas>
+    <div class="vignette"></div>
+    <header class="masthead">
+      <a class="brand" href="#top" aria-label="Museum home"><span class="brand-mark">M<span>·</span>I</span><span class="brand-name">THE MUSEUM<br>OF IMPOSSIBLE OBJECTS</span></a>
+      <div class="header-actions"><button id="soundToggle" class="text-button" aria-label="Enable sound"><span class="sound-bars">▮ ▮ ▮</span><span>SOUND OFF</span></button><button id="mapButton" class="text-button">EXHIBITION MAP <span>↗</span></button><button id="restartButton" class="text-button">RESTART <span>⟲</span></button></div>
+    </header>
+    <main>
+      <section id="intro" class="intro active" aria-label="Museum entrance">
+        <div class="intro-meta"><span>AN IMPOSSIBLE COLLECTION</span><span>EXHIBITION Nº 001 — 008</span></div>
+        <div class="intro-title-wrap"><p class="eyebrow">A MUSEUM BEYOND THE KNOWN</p><h1>THE MUSEUM<br><em>OF IMPOSSIBLE</em><br>OBJECTS</h1><p class="intro-subtitle">“Some things were never meant to exist.”</p></div>
+        <div class="intro-bottom"><div class="entry-audio"><span class="audio-dot"></span><span>ENTER WITH SOUND</span><button id="soundChoice" aria-label="Toggle sound for entry">OFF</button></div><button id="enterButton" class="enter-button"><span>ENTER THE MUSEUM</span><span class="enter-arrow">↗</span></button><div class="scroll-hint">A PLACE OUTSIDE OF TIME<br><span>SCROLL OR USE THE ARROWS TO EXPLORE</span></div></div>
+      </section>
+      <div class="rooms" id="rooms" aria-hidden="true"></div>
+      <section class="room-copy" id="roomCopy" aria-live="polite"><div class="room-index"><span id="roomNumber">01</span><i></i><span>08</span></div><p class="eyebrow" id="roomCategory">THE TEMPORAL COLLECTION</p><h2 id="roomTitle">The Clock That<br><em>Forgot Time</em></h2><p class="room-desc" id="roomDesc"></p><p class="room-story" id="roomStory"></p><button class="inspect-link" id="inspectButton"><span>INSPECT THE ARTIFACT</span><span>↗</span></button></section>
+      <div class="explore-hint" id="exploreHint"><span class="scroll-line"></span><span>SCROLL TO CONTINUE</span></div>
+      <nav class="progress" aria-label="Exhibition navigation"><div class="progress-track"></div><div id="progressMarkers"></div><span class="progress-label">JOURNEY THROUGH THE IMPOSSIBLE</span></nav>
+      <div class="room-footer"><span><b id="footerNumber">01</b> / 08</span><span id="footerArtifact">THE CHRONOS CLOCK</span></div>
+      <div class="object-cue" id="objectCue"><span class="cursor-ring">↔</span><span>DRAG TO ROTATE · CLICK TO DISCOVER</span></div>
+      <div class="loading" id="loading"><div class="loading-mark">M<span>·</span>I</div><div class="loading-rule"><i></i></div><span>PREPARING THE IMPOSSIBLE</span></div>
+      <div id="infoPanel" class="info-panel" aria-hidden="true"><button class="close-info" id="closeInfo" aria-label="Close artifact information">×</button><p class="eyebrow" id="infoNumber">OBJECT Nº 01</p><h3 id="infoTitle">The Chronos Clock</h3><div class="info-rule"></div><div class="info-facts"><span>CLASSIFICATION</span><b id="infoClass">Temporal instrument</b><span>DISCOVERED</span><b id="infoLocation">Prague, Bohemia</b><span>DATE</span><b id="infoDate">31 October, 1897</b></div><p class="info-story" id="infoStory"></p><button id="infoAction" class="info-action">REVEAL A HIDDEN STATE <span>↗</span></button><p class="info-note" id="infoNote">Drag to turn · Scroll to travel · Click the object to reveal its secret</p></div>
+      <div id="mapOverlay" class="map-overlay" aria-hidden="true"><div class="map-head"><p class="eyebrow">A CARTOGRAPHY OF THE IMPOSSIBLE</p><button id="closeMap" class="close-info" aria-label="Close exhibition map">×</button></div><h2>Eight rooms.<br><em>One impossible place.</em></h2><div id="mapList" class="map-list"></div><div class="map-foot"><p class="map-note">Select a room to travel there</p><button id="mapRestart" class="text-button">RESTART EXHIBITION <span>↻</span></button></div></div>
+      <div id="finale" class="finale" aria-hidden="true"><p class="eyebrow">THE LAST IMPOSSIBLE OBJECT</p><h2>Reality was<br><em>only the beginning.</em></h2><button id="finalInspect" class="inspect-link">INSPECT THE ORIGIN <span>↗</span></button><button id="finalRestart" class="enter-button"><span>RESTART EXHIBITION</span><span class="enter-arrow">↻</span></button></div>
+      <div class="toast" id="toast" role="status"></div>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
